@@ -1,3 +1,3 @@
-export default promiseRules;
+export default rules;
 /** @type {Record<string, unknown>} */
-declare const promiseRules: Record<string, unknown>;
+declare const rules: Record<string, unknown>;

@@ -1,24 +1,4 @@
 {
-  "settings": {
-    "jsdoc": {
-      "mode": "typescript"
-    },
-    "import-x/resolver": {
-      "node": {
-        "extensions": [
-          ".mjs",
-          ".js",
-          ".cjs",
-          ".ts",
-          ".tsx"
-        ]
-      },
-      "typescript": {
-        "project": true,
-        "alwaysTryTypes": true
-      }
-    }
-  },
   "linterOptions": {
     "reportUnusedDisableDirectives": 1
   },
@@ -55,7 +35,10 @@
       2
     ],
     "no-constant-binary-expression": [
-      2
+      2,
+      {
+        "checkRelationalComparisons": false
+      }
     ],
     "no-constant-condition": [
       2,
@@ -190,13 +173,16 @@
     "no-shadow-restricted-names": [
       2,
       {
-        "reportGlobalThis": false
+        "reportGlobalThis": true
       }
     ],
     "no-sparse-arrays": [
       2
     ],
     "no-this-before-super": [
+      2
+    ],
+    "no-unassigned-vars": [
       2
     ],
     "no-undef": [
@@ -235,11 +221,17 @@
     "no-unused-vars": [
       2,
       {
+        "vars": "all",
         "args": "none",
-        "caughtErrors": "none",
         "ignoreRestSiblings": true,
-        "vars": "all"
+        "caughtErrors": "none",
+        "ignoreClassWithStaticInitBlock": false,
+        "ignoreUsingDeclarations": false,
+        "reportUsedIgnorePattern": false
       }
+    ],
+    "no-useless-assignment": [
+      2
     ],
     "no-useless-backreference": [
       2
@@ -255,6 +247,13 @@
     ],
     "no-with": [
       2
+    ],
+    "preserve-caught-error": [
+      2,
+      {
+        "requireCatchParameter": false,
+        "errorClassNames": []
+      }
     ],
     "require-yield": [
       2
@@ -296,6 +295,9 @@
     "import-x/no-duplicates": [
       1
     ],
+    "import-x/no-self-import": [
+      2
+    ],
     "import-x/prefer-default-export": [
       0
     ],
@@ -314,19 +316,18 @@
         ],
         "distinctGroup": true,
         "sortTypesGroup": false,
+        "forceFix": false,
         "named": false,
         "warnOnUnassignedImports": false
       }
-    ],
-    "import-x/no-self-import": [
-      2
     ],
     "import-x/no-cycle": [
       2,
       {
         "maxDepth": null,
         "ignoreExternal": false,
-        "allowUnsafeDynamicCyclicDependency": false
+        "allowUnsafeDynamicCyclicDependency": false,
+        "includeTypes": false
       }
     ],
     "import-x/no-useless-path-segments": [
@@ -486,8 +487,7 @@
       "as-needed"
     ],
     "radix": [
-      2,
-      "always"
+      2
     ],
     "vars-on-top": [
       2
@@ -682,7 +682,31 @@
       2
     ],
     "jsdoc/convert-to-jsdoc-comments": [
-      0
+      0,
+      {
+        "allowedPrefixes": [
+          "@ts-",
+          "@license",
+          "@license-end",
+          "istanbul ",
+          "c8 ",
+          "v8 ",
+          "eslint",
+          "prettier-",
+          "global ",
+          "globals ",
+          "exported "
+        ],
+        "contextsAfter": [],
+        "contextsBeforeAndAfter": [
+          "VariableDeclarator",
+          "TSPropertySignature",
+          "PropertyDefinition"
+        ],
+        "enableFixer": true,
+        "enforceJsdocLineStyle": "multi",
+        "lineOrBlockStyle": "both"
+      }
     ],
     "jsdoc/empty-tags": [
       2
@@ -738,6 +762,12 @@
     "jsdoc/no-undefined-types": [
       2
     ],
+    "jsdoc/no-unnecessary-type-assertion": [
+      0
+    ],
+    "jsdoc/normalize-see-links": [
+      0
+    ],
     "jsdoc/prefer-import-tag": [
       0
     ],
@@ -766,7 +796,27 @@
       0
     ],
     "jsdoc/require-jsdoc": [
-      1
+      1,
+      {
+        "checkAllFunctionExpressions": false,
+        "enableFixer": true,
+        "exemptEmptyConstructors": true,
+        "exemptEmptyFunctions": false,
+        "exemptOverloadedImplementations": false,
+        "fixerMessage": "",
+        "skipInterveningOverloadedDeclarations": true,
+        "checkConstructors": true,
+        "checkGetters": true,
+        "checkSetters": true,
+        "require": {
+          "ArrowFunctionExpression": false,
+          "ClassDeclaration": false,
+          "ClassExpression": false,
+          "FunctionDeclaration": true,
+          "FunctionExpression": false,
+          "MethodDefinition": false
+        }
+      }
     ],
     "jsdoc/require-next-description": [
       0
@@ -797,6 +847,9 @@
     ],
     "jsdoc/require-property-type": [
       2
+    ],
+    "jsdoc/require-rejects": [
+      0
     ],
     "jsdoc/require-returns": [
       2
@@ -849,6 +902,9 @@
     "jsdoc/text-escaping": [
       0
     ],
+    "jsdoc/ts-ban-ts-comment": [
+      1
+    ],
     "jsdoc/ts-method-signature-style": [
       0
     ],
@@ -886,9 +942,6 @@
       2
     ],
     "n/no-process-exit": [
-      2
-    ],
-    "n/no-unpublished-bin": [
       2
     ],
     "n/no-unpublished-import": [
@@ -1019,9 +1072,6 @@
     "sonarjs/aws-s3-bucket-public-access": [
       2
     ],
-    "sonarjs/aws-s3-bucket-server-encryption": [
-      0
-    ],
     "sonarjs/aws-s3-bucket-versioning": [
       2
     ],
@@ -1043,16 +1093,13 @@
     "sonarjs/call-argument-line": [
       2
     ],
-    "sonarjs/certificate-transparency": [
-      2
-    ],
     "sonarjs/chai-determinate-assertion": [
       2
     ],
     "sonarjs/class-name": [
       2,
       {
-        "format": "^[A-Z][a-zA-Z0-9]*$"
+        "format": "^\\$?[A-Z][a-zA-Z0-9]*$"
       }
     ],
     "sonarjs/class-prototype": [
@@ -1101,9 +1148,6 @@
     "sonarjs/cookie-no-httponly": [
       2
     ],
-    "sonarjs/cookies": [
-      0
-    ],
     "sonarjs/cors": [
       2
     ],
@@ -1137,9 +1181,6 @@
     "sonarjs/disabled-timeout": [
       2
     ],
-    "sonarjs/dns-prefetching": [
-      0
-    ],
     "sonarjs/duplicates-in-character-class": [
       2
     ],
@@ -1149,15 +1190,8 @@
     "sonarjs/empty-string-repetition": [
       2
     ],
-    "sonarjs/encryption": [
-      0
-    ],
     "sonarjs/encryption-secure-mode": [
       2
-    ],
-    "sonarjs/enforce-trailing-comma": [
-      0,
-      "always-multiline"
     ],
     "sonarjs/existing-groups": [
       2
@@ -1202,7 +1236,8 @@
     "sonarjs/function-name": [
       0,
       {
-        "format": "^[_a-z][a-zA-Z0-9]*$"
+        "format": "^[_a-z][a-zA-Z0-9]*$",
+        "ignoreCallArgumentKeys": false
       }
     ],
     "sonarjs/function-return-type": [
@@ -1343,7 +1378,7 @@
       2
     ],
     "sonarjs/no-empty-test-file": [
-      2
+      0
     ],
     "sonarjs/no-equals-in-for-termination": [
       2
@@ -1456,7 +1491,7 @@
     "sonarjs/no-nested-functions": [
       2,
       {
-        "threshold": 4
+        "threshold": 5
       }
     ],
     "sonarjs/no-nested-incdec": [
@@ -1567,9 +1602,6 @@
     "sonarjs/no-variable-usage-before-declaration": [
       0
     ],
-    "sonarjs/no-vue-bypass-sanitization": [
-      2
-    ],
     "sonarjs/no-weak-cipher": [
       2
     ],
@@ -1621,9 +1653,6 @@
     "sonarjs/prefer-while": [
       2
     ],
-    "sonarjs/process-argv": [
-      0
-    ],
     "sonarjs/production-debug": [
       2
     ],
@@ -1648,9 +1677,6 @@
         "threshold": 20
       }
     ],
-    "sonarjs/regular-expr": [
-      0
-    ],
     "sonarjs/session-regeneration": [
       2
     ],
@@ -1666,26 +1692,11 @@
     "sonarjs/slow-regex": [
       2
     ],
-    "sonarjs/sockets": [
-      0
-    ],
-    "sonarjs/sonar-max-lines": [
-      0
-    ],
-    "sonarjs/sonar-max-lines-per-function": [
-      0
-    ],
-    "sonarjs/sonar-no-magic-numbers": [
-      0
-    ],
     "sonarjs/sql-queries": [
       2
     ],
     "sonarjs/stable-tests": [
       2
-    ],
-    "sonarjs/standard-input": [
-      0
     ],
     "sonarjs/stateful-regex": [
       2
@@ -1695,9 +1706,6 @@
     ],
     "sonarjs/strings-comparison": [
       0
-    ],
-    "sonarjs/super-invocation": [
-      2
     ],
     "sonarjs/table-header": [
       2
@@ -1765,55 +1773,6 @@
     "sonarjs/xml-parser-xxe": [
       2
     ],
-    "sonarjs/xpath": [
-      0
-    ],
-    "sonarjs/brace-style": [
-      0
-    ],
-    "sonarjs/no-extra-semi": [
-      0
-    ],
-    "sonarjs/no-empty-function": [
-      0
-    ],
-    "sonarjs/switch-without-default": [
-      0
-    ],
-    "sonarjs/semi": [
-      0
-    ],
-    "sonarjs/accessor-pairs": [
-      0
-    ],
-    "sonarjs/new-cap": [
-      0
-    ],
-    "sonarjs/object-shorthand": [
-      0
-    ],
-    "sonarjs/prefer-template": [
-      0
-    ],
-    "sonarjs/no-empty-interface": [
-      0
-    ],
-    "sonarjs/no-accessor-field-mismatch": [
-      0
-    ],
-    "sonarjs/no-this-alias": [
-      0
-    ],
-    "sonarjs/no-extend-native": [
-      0
-    ],
-    "sonarjs/no-unused-expressions": [
-      0
-    ],
-    "@stylistic/array-bracket-spacing": [
-      2,
-      "never"
-    ],
     "@stylistic/arrow-parens": [
       2,
       "always"
@@ -1821,8 +1780,8 @@
     "@stylistic/arrow-spacing": [
       2,
       {
-        "after": true,
-        "before": true
+        "before": true,
+        "after": true
       }
     ],
     "@stylistic/block-spacing": [
@@ -1843,8 +1802,8 @@
     "@stylistic/comma-spacing": [
       2,
       {
-        "after": true,
-        "before": false
+        "before": false,
+        "after": true
       }
     ],
     "@stylistic/comma-style": [
@@ -1863,7 +1822,8 @@
       "property"
     ],
     "@stylistic/eol-last": [
-      2
+      2,
+      "always"
     ],
     "@stylistic/generator-star-spacing": [
       2,
@@ -1876,34 +1836,38 @@
       2,
       2,
       {
-        "ArrayExpression": 1,
-        "CallExpression": {
-          "arguments": 1
-        },
-        "flatTernaryExpressions": false,
+        "SwitchCase": 1,
+        "VariableDeclarator": 1,
+        "outerIIFEBody": 1,
+        "assignmentOperator": 1,
         "FunctionDeclaration": {
-          "body": 1,
           "parameters": 1,
+          "body": 1,
           "returnType": 1
         },
         "FunctionExpression": {
-          "body": 1,
           "parameters": 1,
+          "body": 1,
           "returnType": 1
         },
-        "ignoreComments": false,
+        "StaticBlock": {
+          "body": 1
+        },
+        "CallExpression": {
+          "arguments": 1
+        },
+        "MemberExpression": 1,
+        "ArrayExpression": 1,
+        "ObjectExpression": 1,
+        "ImportDeclaration": 1,
+        "flatTernaryExpressions": false,
+        "offsetTernaryExpressions": true,
         "ignoredNodes": [
           "TSUnionType",
           "TSIntersectionType"
         ],
-        "ImportDeclaration": 1,
-        "MemberExpression": 1,
-        "ObjectExpression": 1,
-        "offsetTernaryExpressions": true,
-        "outerIIFEBody": 1,
-        "SwitchCase": 1,
-        "tabLength": 2,
-        "VariableDeclarator": 1
+        "ignoreComments": false,
+        "tabLength": 2
       }
     ],
     "@stylistic/indent-binary-ops": [
@@ -1920,16 +1884,29 @@
     "@stylistic/keyword-spacing": [
       2,
       {
+        "before": true,
         "after": true,
-        "before": true
+        "overrides": {}
       }
     ],
     "@stylistic/lines-between-class-members": [
       2,
       "always",
       {
-        "exceptAfterSingleLine": true,
-        "exceptAfterOverload": true
+        "exceptAfterOverload": true,
+        "exceptAfterSingleLine": true
+      }
+    ],
+    "@stylistic/list-style": [
+      2,
+      {
+        "empty": "ignore",
+        "singleLine": {
+          "maxItems": null
+        },
+        "multiLine": {
+          "minItems": 0
+        }
       }
     ],
     "@stylistic/max-statements-per-line": [
@@ -1945,6 +1922,10 @@
           "delimiter": "none",
           "requireLast": false
         },
+        "singleline": {
+          "delimiter": "comma",
+          "requireLast": false
+        },
         "multilineDetection": "brackets",
         "overrides": {
           "interface": {
@@ -1953,9 +1934,6 @@
               "requireLast": false
             }
           }
-        },
-        "singleline": {
-          "delimiter": "comma"
         }
       }
     ],
@@ -1964,7 +1942,8 @@
       "always-multiline"
     ],
     "@stylistic/new-parens": [
-      2
+      2,
+      "always"
     ],
     "@stylistic/no-extra-parens": [
       2,
@@ -1976,7 +1955,6 @@
     "@stylistic/no-mixed-operators": [
       2,
       {
-        "allowSamePrecedence": true,
         "groups": [
           [
             "==",
@@ -1996,14 +1974,19 @@
             "in",
             "instanceof"
           ]
-        ]
+        ],
+        "allowSamePrecedence": true
       }
     ],
     "@stylistic/no-mixed-spaces-and-tabs": [
       2
     ],
     "@stylistic/no-multi-spaces": [
-      2
+      2,
+      {
+        "ignoreEOLComments": false,
+        "includeTabs": true
+      }
     ],
     "@stylistic/no-multiple-empty-lines": [
       2,
@@ -2014,17 +1997,20 @@
       }
     ],
     "@stylistic/no-tabs": [
-      2
+      2,
+      {
+        "allowIndentationTabs": false
+      }
     ],
     "@stylistic/no-trailing-spaces": [
-      2
+      2,
+      {
+        "skipBlankLines": false,
+        "ignoreComments": false
+      }
     ],
     "@stylistic/no-whitespace-before-property": [
       2
-    ],
-    "@stylistic/object-curly-spacing": [
-      2,
-      "always"
     ],
     "@stylistic/operator-linebreak": [
       2,
@@ -2036,6 +2022,9 @@
         "blocks": "never",
         "classes": "never",
         "switches": "never"
+      },
+      {
+        "allowSingleLineBlocks": false
       }
     ],
     "@stylistic/quote-props": [
@@ -2047,7 +2036,8 @@
       "single",
       {
         "allowTemplateLiterals": "always",
-        "avoidEscape": false
+        "avoidEscape": false,
+        "ignoreStringLiterals": false
       }
     ],
     "@stylistic/rest-spread-spacing": [
@@ -2061,8 +2051,8 @@
     "@stylistic/semi-spacing": [
       2,
       {
-        "after": true,
-        "before": false
+        "before": false,
+        "after": true
       }
     ],
     "@stylistic/space-before-blocks": [
@@ -2082,13 +2072,18 @@
       "never"
     ],
     "@stylistic/space-infix-ops": [
-      2
+      2,
+      {
+        "int32Hint": false,
+        "ignoreOperators": [],
+        "ignoreTypes": false
+      }
     ],
     "@stylistic/space-unary-ops": [
       2,
       {
-        "nonwords": false,
-        "words": true
+        "words": true,
+        "nonwords": false
       }
     ],
     "@stylistic/spaced-comment": [
@@ -2116,7 +2111,8 @@
       }
     ],
     "@stylistic/template-curly-spacing": [
-      2
+      2,
+      "never"
     ],
     "@stylistic/template-tag-spacing": [
       2,
@@ -2127,7 +2123,11 @@
       {}
     ],
     "@stylistic/type-generic-spacing": [
-      2
+      2,
+      {
+        "before": false,
+        "after": false
+      }
     ],
     "@stylistic/type-named-tuple-spacing": [
       2
@@ -2147,29 +2147,36 @@
       }
     ],
     "@stylistic/jsx-closing-bracket-location": [
-      2
+      2,
+      "tag-aligned"
     ],
     "@stylistic/jsx-closing-tag-location": [
-      2
+      2,
+      "tag-aligned"
     ],
     "@stylistic/jsx-curly-brace-presence": [
       2,
       {
+        "props": "never",
+        "children": "never",
         "propElementValues": "always"
       }
     ],
     "@stylistic/jsx-curly-newline": [
-      2
+      2,
+      "consistent"
     ],
     "@stylistic/jsx-curly-spacing": [
       2,
       "never"
     ],
     "@stylistic/jsx-equals-spacing": [
-      2
+      2,
+      "never"
     ],
     "@stylistic/jsx-first-prop-new-line": [
-      2
+      2,
+      "multiline-multiprop"
     ],
     "@stylistic/jsx-function-call-newline": [
       2,
@@ -2193,37 +2200,58 @@
       }
     ],
     "@stylistic/jsx-quotes": [
-      2
+      2,
+      "prefer-double"
     ],
     "@stylistic/jsx-tag-spacing": [
       2,
       {
-        "afterOpening": "never",
-        "beforeClosing": "never",
+        "closingSlash": "never",
         "beforeSelfClosing": "always",
-        "closingSlash": "never"
+        "afterOpening": "never",
+        "beforeClosing": "never"
       }
     ],
     "@stylistic/jsx-wrap-multilines": [
       2,
       {
-        "arrow": "parens-new-line",
-        "assignment": "parens-new-line",
-        "condition": "parens-new-line",
         "declaration": "parens-new-line",
+        "assignment": "parens-new-line",
+        "return": "parens-new-line",
+        "arrow": "parens-new-line",
+        "condition": "parens-new-line",
         "logical": "parens-new-line",
         "prop": "parens-new-line",
-        "propertyValue": "parens-new-line",
-        "return": "parens-new-line"
+        "propertyValue": "parens-new-line"
       }
     ]
   },
+  "settings": {
+    "jsdoc": {
+      "mode": "typescript"
+    },
+    "import-x/resolver": {
+      "node": {
+        "extensions": [
+          ".mjs",
+          ".js",
+          ".cjs",
+          ".ts",
+          ".tsx"
+        ]
+      },
+      "typescript": {
+        "project": true,
+        "alwaysTryTypes": true
+      }
+    }
+  },
   "plugins": [
     "@",
-    "@stylistic",
-    "import-x:eslint-plugin-import-x@4.16.1",
+    "@stylistic:@stylistic/eslint-plugin@6.1.2",
+    "import-x:eslint-plugin-import-x@4.20.5",
     "jsdoc",
-    "n:eslint-plugin-n@17.23.1",
+    "n:eslint-plugin-n@18.6.0",
     "promise",
     "sonarjs:eslint-plugin-sonarjs@0.0.0-SNAPSHOT"
   ],
@@ -2231,7 +2259,7 @@
   "languageOptions": {
     "sourceType": "module",
     "ecmaVersion": 2026,
-    "parser": "espree@10.4.0",
+    "parser": "espree@11.2.0",
     "parserOptions": {
       "sourceType": "module"
     },
@@ -2240,7 +2268,6 @@
       "__filename": false,
       "AbortController": false,
       "AbortSignal": false,
-      "AsyncDisposableStack": false,
       "atob": false,
       "Blob": false,
       "BroadcastChannel": false,
@@ -2259,8 +2286,8 @@
       "CryptoKey": false,
       "CustomEvent": false,
       "DecompressionStream": false,
-      "DisposableStack": false,
       "DOMException": false,
+      "ErrorEvent": false,
       "Event": false,
       "EventTarget": false,
       "exports": true,
@@ -2269,6 +2296,7 @@
       "FormData": "readonly",
       "global": false,
       "Headers": "readonly",
+      "localStorage": false,
       "MessageChannel": false,
       "MessageEvent": false,
       "MessagePort": false,
@@ -2285,6 +2313,7 @@
       "PerformanceResourceTiming": false,
       "process": false,
       "queueMicrotask": false,
+      "QuotaExceededError": false,
       "ReadableByteStreamController": false,
       "ReadableStream": false,
       "ReadableStreamBYOBReader": false,
@@ -2294,12 +2323,14 @@
       "Request": "readonly",
       "require": false,
       "Response": "readonly",
+      "sessionStorage": false,
       "setImmediate": false,
       "setInterval": false,
       "setTimeout": false,
+      "Storage": false,
       "structuredClone": false,
       "SubtleCrypto": false,
-      "SuppressedError": false,
+      "Temporal": false,
       "TextDecoder": false,
       "TextDecoderStream": false,
       "TextEncoder": false,
