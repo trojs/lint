@@ -73,7 +73,7 @@
         "@types/eslint-plugin-promise": "^7.0.0",
         "@types/node": "^26.0.0",
         "jscpd": "^5.0.0",
-        "typescript": "^6.0.0"
+        "typescript": "^7.0.0"
     },
     "engines": {
         "node": "^22.13.0 || >=24"
